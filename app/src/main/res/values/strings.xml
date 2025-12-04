@@ -1,3 +1,20 @@
 <resources>
     <string name="app_name">Application_MoneyTracker_T01</string>
+
+    <!-- Opciones para el Spinner de tipo -->
+    <string-array name="tipos_transaccion">
+        <item>Crédito</item>
+        <item>Débito</item>
+    </string-array>
+
+    <!-- Íconos para categorías -->
+    <string-array name="iconos_categorias">
+        <item>🛒 Compras</item>
+        <item>🍕 Comida</item>
+        <item>🚗 Transporte</item>
+        <item>💊 Salud</item>
+        <item>📱 Tecnología</item>
+        <item>👕 Ropa</item>
+        <item>📚 Educación</item>
+    </string-array>
 </resources>

@@ -15,6 +15,7 @@ public class BDOperaciones extends SQLiteOpenHelper {
         public void onCreate(SQLiteDatabase db) {
 
             db.execSQL("CREATE TABLE IF NOT EXISTS transacciones (id INT PRIMARY KEY, tipo TEXT(20),importe REAL,categoria TEXT(30), descripcion TEXT(50),fecha TEXT(15),metodoPago TEXT(20))");
+            db.execSQL("CREATE TABLE IF NOT EXISTS categorias (id INT PRIMARY KEY, nombre TEXT(30),tipo TEXT(20),icono TEXT(5))");
         }
 
     @Override

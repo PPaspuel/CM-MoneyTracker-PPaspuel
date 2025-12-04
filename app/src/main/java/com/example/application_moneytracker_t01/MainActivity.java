@@ -1,8 +1,10 @@
 package com.example.application_moneytracker_t01;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -13,7 +15,8 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
 
-    EditText txtId, txtTipo, txtImporte, txtCategoria, txtDescripcion, txtFecha, txtMetodoPago;
+    EditText txtId, txtImporte, txtCategoria, txtDescripcion, txtFecha, txtMetodoPago;
+    Spinner spnItems;
     BDOperaciones dbOperaciones;
     Transacciones transacciones;
 
@@ -29,7 +32,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         txtId = findViewById(R.id.txtId);
-        txtTipo = findViewById(R.id.txtTipo);
+        spnItems = findViewById(R.id.spnItems);
         txtImporte = findViewById(R.id.txtImporte);
         txtCategoria = findViewById(R.id.txtCategoria);
         txtDescripcion = findViewById(R.id.txtDescripcion);
@@ -44,7 +47,7 @@ public class MainActivity extends AppCompatActivity {
     public void btnCreate_onClick(View v){
         int id = Integer.parseInt(txtId.getText().toString());
         double importe = Double.parseDouble(txtImporte.getText().toString());
-        String tipo = txtTipo.getText().toString();
+        String tipo = spnItems.getSelectedItem().toString();
         String categoria = txtCategoria.getText().toString();
         String descripcion = txtDescripcion.getText().toString();
         String fecha = txtFecha.getText().toString();
@@ -61,7 +64,11 @@ public class MainActivity extends AppCompatActivity {
 
         if( result != null)
         {
-            txtTipo.setText(result.tipo);
+            // Seleccionar el valor en el Spinner
+            if(result.tipo.equals("Crédito"))
+                spnItems.setSelection(0);
+            else
+                spnItems.setSelection(1);
             txtImporte.setText(String.valueOf(result.importe));
             txtCategoria.setText(result.categoria);
             txtDescripcion.setText(result.descripcion);
@@ -75,7 +82,7 @@ public class MainActivity extends AppCompatActivity {
     public void btnUpdate_onClick(View v){
         int id = Integer.parseInt(txtId.getText().toString());
         double importe = Double.parseDouble(txtImporte.getText().toString());
-        String tipo = txtTipo.getText().toString();
+        String tipo = spnItems.getSelectedItem().toString();
         String categoria = txtCategoria.getText().toString();
         String descripcion = txtDescripcion.getText().toString();
         String fecha = txtFecha.getText().toString();
@@ -89,6 +96,14 @@ public class MainActivity extends AppCompatActivity {
             Toast.makeText(this, "ERROR AL GUARDAR DATOS", Toast.LENGTH_SHORT).show();
     }
 
+    public void btnSiguiente_onClick(View v)
+    {
+        Intent intent = new Intent(this, Activity2.class);
+        startActivity(intent);
+    }
+
+
+
     public void btnDelete_onClick(View v){
         int id = Integer.parseInt(txtId.getText().toString());
         int result = transacciones.Delete(id);
@@ -97,7 +112,7 @@ public class MainActivity extends AppCompatActivity {
         {
             Toast.makeText(this, "Datos Borrados OK", Toast.LENGTH_SHORT).show();
             txtId.setText("");
-            txtTipo.setText("");
+            spnItems.setSelection(0);
             txtImporte.setText("");
             txtCategoria.setText("");
             txtDescripcion.setText("");
